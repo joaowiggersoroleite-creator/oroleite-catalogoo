@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oroleite - Catálogo 2026 | Logística & Distribuição</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #e94560;
+            --gold: #ffd700;
+            --light: #f5f5f5;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* Animações */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(233, 69, 96, 0.4); }
+            50% { box-shadow: 0 0 40px rgba(233, 69, 96, 0.8); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header/Hero */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(233,69,96,0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 2rem;
+        }
+
+        .logo-container {
+            margin-bottom: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .logo {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(145deg, var(--gold), #ffed4e);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            box-shadow: 0 20px 60px rgba(255, 215, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shine 3s infinite;
+        }
+
+        .logo i {
+            font-size: 4rem;
+            color: var(--primary);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            color: var(--white);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+            display: block;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.8);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--white);
+            animation: pulse-glow 2s infinite;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--white);
+            animation: float 2s ease-in-out infinite;
+            cursor: pointer;
+        }
+
+        /* Navegação fixa */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .navbar.visible {
+            transform: translateY(0);
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-weight: 800;
+            color: var(--gold);
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Seções */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: slideIn 0.8s ease;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 1.5rem auto 0;
+        }
+
+        /* Marcas Grid */
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .brand-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .brand-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .brand-header {
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-nestle { background: linear-gradient(135deg, #0091da, #0077b6); }
+        .brand-galbani { background: linear-gradient(135deg, #e63946, #d62839); }
+        .brand-life { background: linear-gradient(135deg, #2a9d8f, #264653); }
+        .brand-notco { background: linear-gradient(135deg, #000000, #333333); }
+        .brand-chocoleite { background: linear-gradient(135deg, #c1121f, #780000); }
+        .brand-zinho { background: linear-gradient(135deg, #ffc300, #ff9500); }
+        .brand-visconti { background: linear-gradient(135deg, #0077b6, #0096c7); }
+        .brand-bauducco { background: linear-gradient(135deg, #ffb703, #fb8500); }
+        .brand-peccin { background: linear-gradient(135deg, #e63946, #f4a261); }
+        .brand-nostro { background: linear-gradient(135deg, #6a994e, #386641); }
+
+        .brand-header h3 {
+            color: var(--white);
+            font-size: 2rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
+        }
+
+        .brand-header .brand-icon {
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 8rem;
+            opacity: 0.1;
+            color: var(--white);
+        }
+
+        .brand-content {
+            padding: 1.5rem;
+        }
+
+        .product-count {
+            display: inline-block;
+            background: var(--light);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .brand-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .view-products {
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s;
+        }
+
+        .view-products:hover {
+            gap: 1rem;
+        }
+
+        /* Produtos */
+        .products-section {
+            background: var(--white);
+            margin: 2rem auto;
+            border-radius: 30px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+        }
+
+        .category-filter {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid #e0e0e0;
+            background: var(--white);
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--accent);
+            color: var(--white);
+            border-color: var(--accent);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .product-image {
+            height: 200px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image i {
+            font-size: 4rem;
+            color: #dee2e6;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--accent);
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-brand {
+            font-size: 0.75rem;
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .product-weight {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .btn-add {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: var(--white);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .btn-add:hover {
+            background: var(--primary);
+            transform: scale(1.1);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 30px;
+            padding: 4rem 2rem;
+            margin: 4rem auto;
+            color: var(--white);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Contato */
+        .contact-section {
+            background: var(--white);
+            border-radius: 30px;
+            padding: 4rem;
+            margin: 4rem auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .contact-info p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--light);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 1.3rem;
+        }
+
+        .contact-form {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: 'Montserrat', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: var(--accent);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-submit:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 3rem 2rem 1rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .products-section {
+                padding: 2rem 1rem;
+            }
+            
+            .contact-section {
+                padding: 2rem;
+            }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 20px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 40px;
+            height: 40px;
+            background: var(--light);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-content">
+            <div class="nav-logo">
+                <i class="fas fa-mountain"></i> OROLEITE
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#marcas">Marcas</a></li>
+                <li><a href="#produtos">Produtos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-mountain"></i>
+                </div>
+            </div>
+            <h1>Oroleite <span>Catálogo 2026</span></h1>
+            <p>Logística & Distribuição de Produtos de Qualidade. Conectando as melhores marcas aos nossos clientes com excelência e compromisso.</p>
+            <div class="cta-buttons">
+                <a href="#produtos" class="btn btn-primary">
+                    <i class="fas fa-th-large"></i> Ver Produtos
+                </a>
+                <a href="https://wa.me/5500000000000" class="btn btn-secondary" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Fale Conosco
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator" onclick="document.getElementById('marcas').scrollIntoView({behavior: 'smooth'})">
+            <i class="fas fa-chevron-down fa-2x"></i>
+        </div>
+    </section>
+
+    <!-- Marcas Section -->
+    <section id="marcas">
+        <div class="section-header">
+            <h2>Nossas Marcas</h2>
+            <p>Trabalhamos com as melhores marcas do mercado para oferecer qualidade e variedade aos nossos clientes.</p>
+        </div>
+        
+        <div class="brands-grid">
+            <div class="brand-card" onclick="filterByBrand('nestle')">
+                <div class="brand-header brand-nestle">
+                    <h3>Nestlé</h3>
+                    <i class="fas fa-ice-cream brand-icon"></i>
+                </div>
+                <div class="brand-content">
+                    <span class="product-count">40+ Produtos</span>
+                    <p class="brand-description">Iogurtes, bebidas lácteas, sobremesas e produtos infantis. Qualidade e tradição em cada produto.</p>
+                    <a href="#" class="view-products">Ver produtos <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="brand-card" onclick="filterByBrand('galbani')">
+                <div class="brand-header brand-galbani">
+                    <h3>Galbani</h3>
+                    <i class="fas fa-cheese brand-icon"></i>
+                </div>
+                <div class="brand-content">
+                    <span class="product-count">15+ Produtos</span>
+                    <p class="brand-description">Queijos finos, manteigas e cremes de ricota. Tradição italiana desde 1882.</p>
+                    <a href="#" class="view-products">Ver produtos <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="brand-card" onclick="filterByBrand('life')">
+                <div class="brand-header brand-life">
+                    <h3>Life</h3>
+                    <i class="fas fa-lemon brand-icon"></i>
+                </div>
+                <div class="brand-content">
+                    <span class="product-count">12+ Produtos</span>
+                    <p class="brand-description">Sucos e néctares naturais. Sabores refrescantes para toda a família.</p>
+                    <a href="#" class="view-products">Ver produtos <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="brand-card" onclick="filterByBrand('notco')">
+                <div class="brand-header brand-notco">
+                    <h3>NotCo</h3>
+                    <i class="fas fa-leaf brand-icon"></i>
+                </div>
+                <div class="brand-content">
+                    <span class="product-count">20+ Produtos</span>
+                    <p class="brand-description">Produtos 100% vegetais e sustentáveis. A revolução da alimentação consciente.</p>
+                    <a href="#" class="view-products">Ver produtos <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="brand-card" onclick="filterByBrand('chocoleite')">
+                <div class="brand-header brand-chocoleite">
+                    <h3>Chocoleite</h3>
+                    <i class="fas fa-glass-whiskey brand-icon"></i>
+                </div>
+                <div class="brand-content">
+                    <span class="product-count">4 Produtos</span>
+                    <p class="brand-description">Achocolatado tradicional desde 1959. O sabor da infância em cada gole.</p>
+                    <a href="#" class="view-products">Ver produtos <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="brand-card" onclick="filterByBrand('zinho')">
+                <div class="brand-header brand-zinho">
+                    <h3>Zinho</h3>
+                    <i class="fas fa-bread-slice brand-icon"></i>
+                </div>
+                <div class="brand-content">
+                    <span class="product-count">10+ Produtos</span>
+                    <p class="brand-description">Pães de alho tradicionais e para air fryer. O melhor para seu churrasco.</p>
+                    <a href="#" class="view-products">Ver produtos <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="brand-card" onclick="filterByBrand('visconti')">
+                <div class="brand-header brand-visconti">
+                    <h3>Visconti</h3>
+                    <i class="fas fa-cookie brand-icon"></i>
+                </div>
+                <div class="brand-content">
+                    <span class="product-count">12+ Produtos</span>
+                    <p class="brand-description">Pães, torradas, biscoitos e wafers. Qualidade para o seu café.</p>
+                    <a href="#" class="view-products">Ver produtos <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="brand-card" onclick="filterByBrand('bauducco')">
+                <div class="brand-header brand-bauducco">
+                    <h3>Bauducco</h3>
+                    <i class="fas fa-cookie-bite brand-icon"></i>
+                </div>
+                <div class="brand-content">
+                    <span class="product-count">25+ Produtos</span>
+                    <p class="brand-description">Biscoitos, bolos, wafers e pães. Tradição e sabor desde 1952.</p>
+                    <a href="#" class="view-products">Ver produtos <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="brand-card" onclick="filterByBrand('peccin')">
+                <div class="brand-header brand-peccin">
+                    <h3>Peccin</h3>
+                    <i class="fas fa-candy-cane brand-icon"></i>
+                </div>
+                <div class="brand-content">
+                    <span class="product-count">50+ Produtos</span>
+                    <p class="brand-description">Chocolates Trento, chicletes Blong e balas. Doces momentos de felicidade.</p>
+                    <a href="#" class="view-products">Ver produtos <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="brand-card" onclick="filterByBrand('nostro')">
+                <div class="brand-header brand-nostro">
+                    <h3>Nostro</h3>
+                    <i class="fas fa-cheese brand-icon"></i>
+                </div>
+                <div class="brand-content">
+                    <span class="product-count">2 Produtos</span>
+                    <p class="brand-description">Queijo colonial artesanal. Sabor tradicional da Serra Gaúcha.</p>
+                    <a href="#" class="view-products">Ver produtos <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Estatísticas -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>200+</h3>
+                <p>Produtos Disponíveis</p>
+            </div>
+            <div class="stat-item">
+                <h3>10</h3>
+                <p>Marcas Parceiras</p>
+            </div>
+            <div class="stat-item">
+                <h3>15+</h3>
+                <p>Anos de Experiência</p>
+            </div>
+            <div class="stat-item">
+                <h3>100%</h3>
+                <p>Compromisso</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Produtos Section -->
+    <section id="produtos" class="products-section">
+        <div class="section-header">
+            <h2>Catálogo de Produtos</h2>
+            <p>Explore nossa linha completa de produtos organizados por categoria.</p>
+        </div>
+
+        <div class="category-filter">
+            <button class="filter-btn active" onclick="filterProducts('all')">Todos</button>
+            <button class="filter-btn" onclick="filterProducts('iogurtes')">Iogurtes</button>
+            <button class="filter-btn" onclick="filterProducts('queijos')">Queijos</button>
+            <button class="filter-btn" onclick="filterProducts('bebidas')">Bebidas</button>
+            <button class="filter-btn" onclick="filterProducts('doces')">Doces</button>
+            <button class="filter-btn" onclick="filterProducts('paes')">Pães</button>
+            <button class="filter-btn" onclick="filterProducts('biscoitos')">Biscoitos</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            <!-- Produtos serão inseridos via JavaScript -->
+        </div>
+    </section>
+
+    <!-- Contato Section -->
+    <section id="contato" class="contact-section">
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Entre em Contato</h3>
+                <p>Quer fazer um pedido ou tirar dúvidas sobre nossos produtos? Estamos prontos para atender você!</p>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div>
+                        <h4>WhatsApp</h4>
+                        <p>(00) 00000-0000</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <h4>E-mail</h4>
+                        <p>contato@oroleite.com.br</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <h4>Endereço</h4>
+                        <p>Seu endereço comercial aqui</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <h4>Horário</h4>
+                        <p>Seg - Sex: 08h às 18h</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <form onsubmit="event.preventDefault(); alert('Mensagem enviada! Entraremos em contato em breque.');">
+                    <div class="form-group">
+                        <label>Nome</label>
+                        <input type="text" placeholder="Seu nome completo" required>
+                    </div>
+                    <div class="form-group">
+                        <label>E-mail</label>
+                        <input type="email" placeholder="seu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Telefone</label>
+                        <input type="tel" placeholder="(00) 00000-0000">
+                    </div>
+                    <div class="form-group">
+                        <label>Mensagem</label>
+                        <textarea rows="4" placeholder="Como podemos ajudar?" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-paper-plane"></i> Enviar Mensagem
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-mountain"></i> OROLEITE
+            </div>
+            <p>Logística & Distribuição - Catálogo 2026</p>
+            
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fas fa-envelope"></i></a>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Oroleite. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Produto -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body" id="modalBody">
+                <!-- Conteúdo dinâmico -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dados dos produtos baseados no PDF
+        const products = [
+            // Nestlé - Iogurtes
+            { id: 1, name: "Chambinho Morango", brand: "nestle", category: "iogurtes", weight: "510g", price: "Sob consulta", icon: "fa-ice-cream" },
+            { id: 2, name: "Chambinho Morango/Banana", brand: "nestle", category: "iogurtes", weight: "320g", price: "Sob consulta", icon: "fa-ice-cream" },
+            { id: 3, name: "Chambinho Chocolate", brand: "nestle", category: "iogurtes", weight: "320g", price: "Sob consulta", icon: "fa-ice-cream" },
+            { id: 4, name: "Chandelle Chantilly", brand: "nestle", category: "iogurtes", weight: "180g", price: "Sob consulta", icon: "fa-ice-cream" },
+            { id: 5, name: "Chandelle Pudim", brand: "nestle", category: "iogurtes", weight: "100g", price: "Sob consulta", icon: "fa-ice-cream" },
+            { id: 6, name: "Chandelle Flan", brand: "nestle", category: "iogurtes", weight: "200g", price: "Sob consulta", icon: "fa-ice-cream" },
+            { id: 7, name: "Chandelle Chocolate", brand: "nestle", category: "iogurtes", weight: "360g/540g/720g", price: "Sob consulta", icon: "fa-ice-cream" },
+            { id: 8, name: "Chamytinho Go", brand: "nestle", category: "iogurtes", weight: "100g", price: "Sob consulta", icon: "fa-ice-cream" },
+            { id: 9, name: "Chamytinho Cereal", brand: "nestle", category: "iogurtes", weight: "130g", price: "Sob consulta", icon: "fa-ice-cream" },
+            { id: 10, name: "Leite Fermentado Chamyto", brand: "nestle", category: "iogurtes", weight: "80g/480g", price: "Sob consulta", icon: "fa-ice-cream" },
+            { id: 11, name: "Ninho Morango/Maçã Banana", brand: "nestle", category: "iogurtes", weight: "170g", price: "Sob consulta", icon: "fa-ice-cream" },
+            { id: 12, name: "Ninho Polpa", brand: "nestle", category: "iogurtes", weight: "540g/850g", price: "Sob consulta", icon: "fa-ice-cream" },
+            { id: 13, name: "Neston Polpa", brand: "nestle", category: "iogurtes", weight: "510g", price: "Sob consulta", icon: "fa-ice-cream" },
+            { id: 14, name: "Nestlé Grego Neos", brand: "nestle", category: "iogurtes", weight: "90g/360g", price: "Sob consulta", icon: "fa-ice-cream" },
+            { id: 15, name: "Molico", brand: "nestle", category: "iogurtes", weight: "170g/360g/850g", price: "Sob consulta", icon: "fa-ice-cream" },
+            { id: 16, name: "Iogurte Natural", brand: "nestle", category: "iogurtes", weight: "170g/340g", price: "Sob consulta", icon: "fa-ice-cream" },
+            { id: 17, name: "Iogurte Zero", brand: "nestle", category: "iogurtes", weight: "170g/1,15kg", price: "Sob consulta", icon: "fa-ice-cream" },
+            { id: 18, name: "Requeijão", brand: "nestle", category: "iogurtes", weight: "200g", price: "Sob consulta", icon: "fa-ice-cream" },
+            
+            // Nestlé - Bebidas
+            { id: 19, name: "Neston 280ml", brand: "nestle", category: "bebidas", weight: "280ml", price: "Sob consulta", icon: "fa-wine-bottle" },
+            { id: 20, name: "Nescafé Cappuccino", brand: "nestle", category: "bebidas", weight: "270ml", price: "Sob consulta", icon: "fa-coffee" },
+            { id: 21, name: "Alpino Bebida Láctea", brand: "nestle", category: "bebidas", weight: "280ml", price: "Sob consulta", icon: "fa-wine-bottle" },
+
+            // Galbani
+            { id: 22, name: "Manteiga Tablete", brand: "galbani", category: "queijos", weight: "200g", price: "Sob consulta", icon: "fa-cheese" },
+            { id: 23, name: "Manteiga Pote", brand: "galbani", category: "queijos", weight: "200g/500g", price: "Sob consulta", icon: "fa-cheese" },
+            { id: 24, name: "Creme de Ricota", brand: "galbani", category: "queijos", weight: "200g/380g", price: "Sob consulta", icon: "fa-cheese" },
+            { id: 25, name: "Mozzarella", brand: "galbani", category: "queijos", weight: "130g/150g/300g", price: "Sob consulta", icon: "fa-cheese" },
+            { id: 26, name: "Parmigiano Reggiano", brand: "galbani", category: "queijos", weight: "125g", price: "Sob consulta", icon: "fa-cheese" },
+            { id: 27, name: "Parmesão", brand: "galbani", category: "queijos", weight: "50g/100g/180g", price: "Sob consulta", icon: "fa-cheese" },
+            { id: 28, name: "Requeijão Cremoso", brand: "galbani", category: "queijos", weight: "190g/380g", price: "Sob consulta", icon: "fa-cheese" },
+
+            // Life
+            { id: 29, name: "Suco de Laranja", brand: "life", category: "bebidas", weight: "300ml/900ml/1,5L/3,5L", price: "Sob consulta", icon: "fa-lemon" },
+            { id: 30, name: "Suco de Tangerina", brand: "life", category: "bebidas", weight: "300ml/1,5L", price: "Sob consulta", icon: "fa-lemon" },
+            { id: 31, name: "Limonada", brand: "life", category: "bebidas", weight: "300ml", price: "Sob consulta", icon: "fa-lemon" },
+            { id: 32, name: "Néctar de Uva", brand: "life", category: "bebidas", weight: "300ml/900ml/1,5L/3,5L", price: "Sob consulta", icon: "fa-lemon" },
+            { id: 33, name: "Néctar de Goiaba", brand: "life", category: "bebidas", weight: "300ml/900ml/1,5L", price: "Sob consulta", icon: "fa-lemon" },
+            { id: 34, name: "Néctar de Caju", brand: "life", category: "bebidas", weight: "300ml", price: "Sob consulta", icon: "fa-lemon" },
+
+            // Fazenda Doce Sol
+            { id: 35, name: "Suco Patrulha Canina", brand: "fazenda", category: "bebidas", weight: "180ml", price: "Sob consulta", icon: "fa-paw", badge: "Kids" },
+
+            // Puri
+            { id: 36, name: "Água de Coco Puri", brand: "puri", category: "bebidas", weight: "300ml/1L", price: "Sob consulta", icon: "fa-tint" },
+
+            // NotCo
+            { id: 37, name: "NotMayo", brand: "notco", category: "paes", weight: "200g/350g", price: "Sob consulta", icon: "fa-leaf", badge: "Vegano" },
+            { id: 38, name: "NotMilk", brand: "notco", category: "bebidas", weight: "200ml/1L", price: "Sob consulta", icon: "fa-leaf", badge: "Vegano" },
+            { id: 39, name: "NotShake", brand: "notco", category: "bebidas", weight: "250ml", price: "Sob consulta", icon: "fa-leaf", badge: "Vegano" },
+            { id: 40, name: "NotCreme de Leite", brand: "notco", category: "paes", weight: "200g", price: "Sob consulta", icon: "fa-leaf", badge: "Vegano" },
+
+            // Chocoleite
+            { id: 41, name: "Chocoleite", brand: "chocoleite", category: "bebidas", weight: "200ml/260ml/880ml", price: "Sob consulta", icon: "fa-glass-whiskey", badge: "Tradição" },
+
+            // Zinho
+            { id: 42, name: "Pão de Alho Tradicional", brand: "zinho", category: "paes", weight: "300g", price: "Sob consulta", icon: "fa-bread-slice" },
+            { id: 43, name: "Pão de Alho Picante", brand: "zinho", category: "paes", weight: "300g", price: "Sob consulta", icon: "fa-bread-slice" },
+            { id: 44, name: "Pão de Alho Air Fryer", brand: "zinho", category: "paes", weight: "150g", price: "Sob consulta", icon: "fa-bread-slice", badge: "Novo" },
+            { id: 45, name: "Pão de Linguiça", brand: "zinho", category: "paes", weight: "300g", price: "Sob consulta", icon: "fa-bread-slice" },
+
+            // Nostro
+            { id: 46, name: "Queijo Colonial Rede", brand: "nostro", category: "queijos", weight: "Variável", price: "Sob consulta", icon: "fa-cheese", badge: "Artesanal" },
+            { id: 47, name: "Queijo Colonial ao Vinagre", brand: "nostro", category: "queijos", weight: "Meia Lua", price: "Sob consulta", icon: "fa-cheese", badge: "Artesanal" },
+
+            // Visconti
+            { id: 48, name: "Pão Tradicional/Integral", brand: "visconti", category: "paes", weight: "400g", price: "Sob consulta", icon: "fa-bread-slice" },
+            { id: 49, name: "Torrada", brand: "visconti", category: "biscoitos", weight: "120g", price: "Sob consulta", icon: "fa-cookie" },
+            { id: 50, name: "Bisnaguinha", brand: "visconti", category: "paes", weight: "240g", price: "Sob consulta", icon: "fa-bread-slice" },
+            { id: 51, name: "Biscoito Recheado", brand: "visconti", category: "biscoitos", weight: "73g/125g", price: "Sob consulta", icon: "fa-cookie" },
+            { id: 52, name: "Cookies", brand: "visconti", category: "biscoitos", weight: "60g", price: "Sob consulta", icon: "fa-cookie" },
+            { id: 53, name: "Wafer", brand: "visconti", category: "biscoitos", weight: "120g", price: "Sob consulta", icon: "fa-cookie" },
+
+            // Bauducco
+            { id: 54, name: "Cookies", brand: "bauducco", category: "biscoitos", weight: "60g/96g/100g", price: "Sob consulta", icon: "fa-cookie" },
+            { id: 55, name: "Pão de Mel", brand: "bauducco", category: "doces", weight: "30g/180g", price: "Sob consulta", icon: "fa-cookie-bite" },
+            { id: 56, name: "Pão Chips", brand: "bauducco", category: "biscoitos", weight: "90g", price: "Sob consulta", icon: "fa-cookie" },
+            { id: 57, name: "Bolo de Cenoura/Laranja", brand: "bauducco", category: "doces", weight: "200g", price: "Sob consulta", icon: "fa-birthday-cake" },
+            { id: 58, name: "Bisnaguinha", brand: "bauducco", category: "paes", weight: "260g", price: "Sob consulta", icon: "fa-bread-slice" },
+            { id: 59, name: "Pão Briochine", brand: "bauducco", category: "paes", weight: "200g", price: "Sob consulta", icon: "fa-bread-slice" },
+            { id: 60, name: "Pão para Hot Dog/Hambúrguer", brand: "bauducco", category: "paes", weight: "200g", price: "Sob consulta", icon: "fa-bread-slice" },
+            { id: 61, name: "Bolinho", brand: "bauducco", category: "doces", weight: "40g", price: "Sob consulta", icon: "fa-cookie-bite" },
+            { id: 62, name: "Wafer", brand: "bauducco", category: "biscoitos", weight: "140g", price: "Sob consulta", icon: "fa-cookie" },
+            { id: 63, name: "Biscoito Champanhe", brand: "bauducco", category: "biscoitos", weight: "150g", price: "Sob consulta", icon: "fa-cookie" },
+
+            // Peccin - Trento
+            { id: 64, name: "Trento Avelãs", brand: "peccin", category: "doces", weight: "29g", price: "Sob consulta", icon: "fa-candy-cane" },
+            { id: 65, name: "Trento Chocolate", brand: "peccin", category: "doces", weight: "29g", price: "Sob consulta", icon: "fa-candy-cane" },
+            { id: 66, name: "Trento Morango", brand: "peccin", category: "doces", weight: "29g", price: "Sob consulta", icon: "fa-candy-cane" },
+            { id: 67, name: "Trento Dark", brand: "peccin", category: "doces", weight: "29g", price: "Sob consulta", icon: "fa-candy-cane" },
+            { id: 68, name: "Trento Massimo", brand: "peccin", category: "doces", weight: "25g", price: "Sob consulta", icon: "fa-candy-cane" },
+            { id: 69, name: "Trento Bites", brand: "peccin", category: "doces", weight: "40g/120g", price: "Sob consulta", icon: "fa-candy-cane" },
+            { id: 70, name: "Trento Allegro", brand: "peccin", category: "doces", weight: "26g", price: "Sob consulta", icon: "fa-candy-cane" },
+            { id: 71, name: "Trento Slim", brand: "peccin", category: "doces", weight: "20g", price: "Sob consulta", icon: "fa-candy-cane" },
+
+            // Peccin - Chiclets
+            { id: 72, name: "Chiclete Blong", brand: "peccin", category: "doces", weight: "200g", price: "Sob consulta", icon: "fa-candy-cane" },
+            { id: 73, name: "Pirulito Blong", brand: "peccin", category: "doces", weight: "600g/672g", price: "Sob consulta", icon: "fa-candy-cane" },
+            { id: 74, name: "Bala Zazá", brand: "peccin", category: "doces", weight: "100g/600g", price: "Sob consulta", icon: "fa-candy-cane" },
+            { id: 75, name: "Bala Frutibelo", brand: "peccin", category: "doces", weight: "100g/600g", price: "Sob consulta", icon: "fa-candy-cane" },
+            { id: 76, name: "Bala Tribala", brand: "peccin", category: "doces", weight: "360g", price: "Sob consulta", icon: "fa-candy-cane" }
+        ];
+
+        let currentFilter = 'all';
+        let currentBrand = null;
+
+        // Renderizar produtos
+        function renderProducts(filter = 'all', brand = null) {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+
+            let filtered = products;
+
+            if (brand) {
+                filtered = products.filter(p => p.brand === brand);
+            } else if (filter !== 'all') {
+                filtered = products.filter(p => p.category === filter);
+            }
+
+            filtered.forEach((product, index) => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.style.animation = `slideIn 0.5s ease ${index * 0.05}s both`;
+                
+                card.innerHTML = `
+                    <div class="product-image">
+                        <i class="fas ${product.icon}"></i>
+                        ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ''}
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">${product.brand.toUpperCase()}</div>
+                        <h4 class="product-name">${product.name}</h4>
+                        <p class="product-weight">${product.weight}</p>
+                        <div class="product-footer">
+                            <span class="product-price">${product.price}</span>
+                            <button class="btn-add" onclick="openModal(${product.id})">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #666; padding: 3rem;">Nenhum produto encontrado nesta categoria.</p>';
+            }
+        }
+
+        // Filtrar por categoria
+        function filterProducts(category) {
+            currentFilter = category;
+            currentBrand = null;
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            renderProducts(category);
+            
+            document.getElementById('produtos').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Filtrar por marca
+        function filterByBrand(brand) {
+            currentBrand = brand;
+            
+            // Atualizar botões de categoria
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            renderProducts('all', brand);
+            
+            document.getElementById('produtos').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Modal
+        function openModal(productId) {
+            const product = products.find(p => p.id === productId);
+            const modal = document.getElementById('productModal');
+            const body = document.getElementById('modalBody');
+            
+            body.innerHTML = `
+                <div style="text-align: center; padding: 2rem;">
+                    <div style="width: 150px; height: 150px; background: linear-gradient(135deg, #f8f9fa, #e9ecef); border-radius: 20px; margin: 0 auto 2rem; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas ${product.icon}" style="font-size: 4rem; color: #dee2e6;"></i>
+                    </div>
+                    <h2 style="color: var(--primary); margin-bottom: 1rem;">${product.name}</h2>
+                    <p style="color: var(--accent); font-weight: 700; margin-bottom: 1rem;">${product.brand.toUpperCase()}</p>
+                    <p style="color: #666; margin-bottom: 2rem;">${product.weight}</p>
+                    <p style="font-size: 2rem; font-weight: 800; color: var(--primary); margin-bottom: 2rem;">${product.price}</p>
+                    <a href="https://wa.me/5500000000000?text=Olá! Gostaria de solicitar um orçamento para: ${product.name}" class="btn btn-primary" target="_blank" style="display: inline-flex;">
+                        <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                    </a>
+                </div>
+            `;
+            
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').classList.remove('active');
+        }
+
+        // Fechar modal ao clicar fora
+        document.getElementById('productModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('visible');
+            } else {
+                navbar.classList.remove('visible');
+            }
+        });
+
+        // Inicializar
+        renderProducts();
+
+        // Smooth scroll para links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
